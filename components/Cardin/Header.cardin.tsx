@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { HiBars3, HiXMark } from "../Misc/Icons.collection";
 import { ThemeToggle } from "../Misc/ThemeToggle.component";
@@ -10,6 +10,7 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("about");
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -47,24 +48,39 @@ const Header = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll while the mobile sheet is open.
+  /*
+   * Lock the page behind the mobile sheet. `inert` is what keeps keyboard and
+   * screen-reader users out of the content underneath: hiding it visually is
+   * not enough, and the panel sits after the nav in the DOM, so Tab walks into
+   * it on its own without a hand-rolled focus trap.
+   */
   useEffect(() => {
+    const main = document.querySelector("main");
+
     document.body.style.overflow = open ? "hidden" : "";
+    if (main) main.inert = open;
 
     return () => {
       document.body.style.overflow = "";
+      if (main) main.inert = false;
     };
   }, [open]);
 
+  // Escape closes the sheet and hands focus back to the button that opened it.
   useEffect(() => {
+    if (!open) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+
+      setOpen(false);
+      toggle.current?.focus();
     };
 
     window.addEventListener("keydown", onKeyDown);
 
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open]);
 
   return (
     <header
@@ -125,6 +141,7 @@ const Header = () => {
         </div>
 
         <button
+          ref={toggle}
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
