@@ -12,11 +12,3 @@ export const site = {
   spotify: "https://open.spotify.com/user/mewz8iujhbqn1rwndb37q7tda",
   resume: "/resume",
 } as const;
-
-export const navLinks = [
-  { text: "About", url: "#about" },
-  { text: "Skills", url: "#skills" },
-  { text: "Projects", url: "#projects" },
-  { text: "Life", url: "#offline" },
-  { text: "Contact", url: "#contact" },
-] as const;

@@ -26,7 +26,7 @@ const Sheet = ({ masthead, children }: SheetProps) => {
         </div>
 
         <div
-          className="settle flex flex-1 flex-col justify-center py-16"
+          className="settle flex flex-1 flex-col pt-12 pb-8 sm:pt-16"
           style={{ "--settle-delay": "160ms" } as CSSProperties}
         >
           {children}

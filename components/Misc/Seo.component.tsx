@@ -82,7 +82,7 @@ const Seo = ({
           type="application/ld+json"
           // JSON.stringify output is escaped below so it cannot break out of the tag.
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\u003c"),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
       ) : null}

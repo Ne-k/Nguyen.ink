@@ -30,15 +30,11 @@ const ErrorPage: NextPage = () => {
             priority
           />
 
-          <h1 className="mt-10 max-w-[14ch] border-t border-ink pt-5 text-[clamp(1.75rem,6vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
+          <h1 className="mt-8 max-w-[14ch] border-t border-ink pt-5 text-[clamp(1.75rem,6vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
             This page does not exist
           </h1>
 
-          <p className="mt-5 max-w-measure text-[1.0625rem] leading-[1.7]">
-            The link may be broken, or the page might have moved somewhere else.
-          </p>
-
-          <div className="mt-10">
+          <div className="mt-8">
             <Link
               href="/"
               className="label inline-block border border-ink px-5 py-3 text-ink transition-colors hover:bg-ink hover:text-paper"

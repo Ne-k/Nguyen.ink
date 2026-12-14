@@ -10,17 +10,26 @@ export const DOCUMENTS = {
     file: "CN_Resume.pdf",
     label: "CN_Resume.pdf",
     title: "Résumé",
-    note: "Two decades of nothing, one page of something.",
+    owner: "cardin",
   },
   references: {
     file: "CN_References.pdf",
     label: "CN_References.pdf",
     title: "References",
-    note: "Names, roles, and how to reach them.",
+    owner: "cardin",
+  },
+  // Supplied as a PDF, not rendered from documents/*.html like Cardin's, so render-pdfs leaves it alone.
+  "dylan-resume": {
+    file: "DN_Resume.pdf",
+    label: "DN_Resume.pdf",
+    title: "Résumé",
+    owner: "dylan",
   },
 } as const;
 
 export type DocumentId = keyof typeof DOCUMENTS;
+
+export type Owner = (typeof DOCUMENTS)[DocumentId]["owner"];
 
 export const isDocumentId = (value: unknown): value is DocumentId =>
   typeof value === "string" && Object.hasOwn(DOCUMENTS, value);

@@ -13,16 +13,17 @@ import {
   DOCUMENTS_DIR,
   type DocumentId,
   isGateBypassable,
+  type Owner,
 } from "../lib/documents";
 
 type Listing = {
   id: DocumentId;
   label: string;
-  note: string;
   size: string;
 };
 
 type ResumePageProps = {
+  owner: Owner;
   siteKey: string | null;
   bypass: boolean;
   documents: Listing[];
@@ -37,7 +38,29 @@ const MESSAGES: Record<Status, string> = {
   error: "Check failed, try again",
 };
 
+// One gate, two people: /resume?for=dylan lists Dylan's file instead of Cardin's.
+const COPY = {
+  cardin: {
+    title: "Documents | Cardin Nguyen",
+    description: "Resume and references for Cardin Nguyen.",
+    url: "https://cardin.nguyen.ink/resume",
+    masthead: "cardin.nguyen.ink / documents",
+    heading: "Resume and references.",
+    noKeys: "The documents are locked on this deploy. Email me for a copy.",
+  },
+  dylan: {
+    title: "Resume | Dylan Nguyen",
+    description: "Dylan Nguyen's resume.",
+    url: "https://dylan.nguyen.ink/resume?for=dylan",
+    masthead: "dylan.nguyen.ink / resume",
+    heading: "Resume.",
+    noKeys:
+      "The file is locked on this deploy. Message me on LinkedIn for a copy.",
+  },
+} as const;
+
 const ResumePage: NextPage<ResumePageProps> = ({
+  owner,
   siteKey,
   bypass,
   documents,
@@ -77,13 +100,15 @@ const ResumePage: NextPage<ResumePageProps> = ({
   }, [siteKey]);
 
   const cleared = status === "ready";
+  const copy = COPY[owner];
 
   return (
     <>
       <Seo
-        title="Documents | Cardin Nguyen"
-        description="Resume and references for Cardin Nguyen, behind a quick bot check."
-        url="https://cardin.nguyen.ink/resume"
+        title={copy.title}
+        description={copy.description}
+        url={copy.url}
+        icon={owner === "dylan" ? "dn" : "n"}
         noIndex
       />
 
@@ -96,18 +121,12 @@ const ResumePage: NextPage<ResumePageProps> = ({
       ) : null}
 
       <main>
-        <Sheet masthead="cardin.nguyen.ink / documents">
+        <Sheet masthead={copy.masthead}>
           <h1 className="max-w-[16ch] text-[clamp(2.25rem,7vw,3.75rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-ink">
-            Resume and references.
+            {copy.heading}
           </h1>
 
-          <p className="mt-6 max-w-measure text-[1.0625rem] leading-[1.7] text-ink-soft">
-            Both files carry my phone number, and the reference sheet carries
-            other people&apos;s. One quick check keeps them away from the
-            scrapers that crawl every PDF they can reach.
-          </p>
-
-          <div className="mt-10">
+          <div className="mt-6">
             <p className="label text-ink-faint" aria-live="polite">
               Status{" "}
               <span className={cleared ? "text-signal" : "text-ink"}>
@@ -119,13 +138,12 @@ const ResumePage: NextPage<ResumePageProps> = ({
 
             {!bypass && !siteKey ? (
               <p className="mt-4 max-w-measure text-[0.9375rem] leading-[1.7]">
-                This deploy is missing its Turnstile keys, so the documents stay
-                locked. Mail me and I will send them over.
+                {copy.noKeys}
               </p>
             ) : null}
           </div>
 
-          <ul className="mt-12 border-b border-rule-soft">
+          <ul className="mt-8 border-b border-rule-soft">
             <li className="label flex items-baseline gap-4 border-b border-ink pb-3 text-ink-faint">
               <span className="flex-1">Document</span>
               <span className="w-16 text-right">Size</span>
@@ -134,11 +152,8 @@ const ResumePage: NextPage<ResumePageProps> = ({
             {documents.map((entry) => {
               const row = (
                 <>
-                  <span className="min-w-0 flex-1">
-                    <span className="label block text-ink">{entry.label}</span>
-                    <span className="mt-1 block text-[0.9375rem] leading-[1.6]">
-                      {entry.note}
-                    </span>
+                  <span className="label min-w-0 flex-1 text-ink">
+                    {entry.label}
                   </span>
                   <span className="label w-16 text-right">{entry.size}</span>
                 </>
@@ -173,27 +188,31 @@ const ResumePage: NextPage<ResumePageProps> = ({
   );
 };
 
-export const getServerSideProps: GetServerSideProps<
-  ResumePageProps
-> = async () => {
+export const getServerSideProps: GetServerSideProps<ResumePageProps> = async ({
+  query,
+}) => {
+  const owner: Owner = query.for === "dylan" ? "dylan" : "cardin";
   const documents = await Promise.all(
-    (Object.keys(DOCUMENTS) as DocumentId[]).map(async (id) => {
-      const entry = DOCUMENTS[id];
-      let size = "--";
+    (Object.keys(DOCUMENTS) as DocumentId[])
+      .filter((id) => DOCUMENTS[id].owner === owner)
+      .map(async (id) => {
+        const entry = DOCUMENTS[id];
+        let size = "--";
 
-      try {
-        const stat = await fs.stat(path.join(DOCUMENTS_DIR, entry.file));
-        size = `${Math.round(stat.size / 1024)} KB`;
-      } catch {
-        // A missing file should grey the row out, not break the page.
-      }
+        try {
+          const stat = await fs.stat(path.join(DOCUMENTS_DIR, entry.file));
+          size = `${Math.round(stat.size / 1024)} KB`;
+        } catch {
+          // A missing file should grey the row out, not break the page.
+        }
 
-      return { id, label: entry.label, note: entry.note, size };
-    }),
+        return { id, label: entry.label, size };
+      }),
   );
 
   return {
     props: {
+      owner,
       siteKey: process.env.CF_KEY ?? null,
       bypass: isGateBypassable(),
       documents,

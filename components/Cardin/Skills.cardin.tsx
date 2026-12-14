@@ -1,54 +1,66 @@
-import { Section } from "../Misc/Section.component";
+import { File, FILES, Key, Kw, L, Pu, Str } from "./Code.cardin";
 import { alsoKnows, skills } from "./skills.data";
 
-const columns = "md:grid-cols-[11rem_minmax(0,1fr)_13rem]";
+const file = FILES[2];
 
-const Skills = () => {
-  return (
-    <Section
-      id="skills"
-      index="02"
-      meta={`${skills.length} entries`}
-      title="What I work with"
-      description="The tools I actually reach for, and what I use each one to do."
-    >
-      <div
-        className={`hidden gap-x-8 border-b border-ink pb-2.5 md:grid ${columns}`}
-      >
-        <span className="label text-ink-faint">Capability</span>
-        <span className="label text-ink-faint">What I use it for</span>
-        <span className="label text-ink-faint">Tooling</span>
-      </div>
-
-      <ul>
-        {skills.map((skill) => (
-          <li
-            key={skill.name}
-            className={`grid gap-x-8 gap-y-1.5 border-b border-rule-soft py-5 md:grid ${columns}`}
-          >
-            <h3 className="text-[0.9375rem] font-medium text-ink">
-              {skill.name}
-            </h3>
-            <p className="max-w-measure text-[0.9375rem] leading-[1.6]">
-              {skill.blurb}
-            </p>
-            <p className="label text-ink-faint">{skill.tags.join(" · ")}</p>
-          </li>
-        ))}
-
-        <li
-          className={`grid gap-x-8 gap-y-1.5 border-b border-rule-soft py-5 md:grid ${columns}`}
-        >
-          <h3 className="text-[0.9375rem] font-medium text-ink-faint">
-            Also comfortable
-          </h3>
-          <p className="label text-ink-faint md:col-span-2">
-            {alsoKnows.join(" · ")}
-          </p>
-        </li>
-      </ul>
-    </Section>
-  );
+// An object key as TypeScript would need it written: bare if it is an identifier, quoted if not.
+const keyFor = (name: string) => {
+  const key = name.toLowerCase();
+  return /^[a-z_$][\w$]*$/.test(key) ? <Key>{key}</Key> : <Str>{key}</Str>;
 };
+
+const List = ({ items }: { items: string[] }) => (
+  <>
+    <Pu>[</Pu>
+    {items.map((item, i) => (
+      <span key={item}>
+        <Str>{item}</Str>
+        {i < items.length - 1 ? <Pu>, </Pu> : null}
+      </span>
+    ))}
+    <Pu>]</Pu>
+  </>
+);
+
+const Skills = () => (
+  <File {...file}>
+    <L>
+      <Kw>export const</Kw> <Key>skills</Key> <Pu>= {"{"}</Pu>
+    </L>
+    {skills.map((skill) => (
+      <div key={skill.name} className="blk">
+        <L indent={1}>
+          {keyFor(skill.name)}
+          <Pu>: {"{"}</Pu>
+        </L>
+        <L indent={2}>
+          <Key>use</Key>
+          <Pu>: </Pu>
+          <Str>{skill.blurb}</Str>
+          <Pu>,</Pu>
+        </L>
+        <L indent={2}>
+          <Key>tools</Key>
+          <Pu>: </Pu>
+          <List items={skill.tags} />
+          <Pu>,</Pu>
+        </L>
+        <L indent={1}>
+          <Pu>{"},"}</Pu>
+        </L>
+      </div>
+    ))}
+    <L>
+      <Pu>{"}"}</Pu> <Kw>as const</Kw>
+      <Pu>;</Pu>
+    </L>
+    <L />
+    <L>
+      <Kw>export const</Kw> <Key>alsoComfortable</Key> <Pu>= </Pu>
+      <List items={alsoKnows} />
+      <Pu>;</Pu>
+    </L>
+  </File>
+);
 
 export default Skills;

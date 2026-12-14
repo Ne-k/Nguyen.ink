@@ -34,13 +34,14 @@ const GITHUB_USER = process.env.NEXT_PUBLIC_GITHUB_USER ?? "Ne-k";
  * Repositories to keep off the site regardless of how recently they were pushed.
  * Add a repo name here (lowercase) to hide it without touching GitHub.
  */
-const HIDDEN_REPOS = new Set<string>(["nebulix"]);
+const HIDDEN_REPOS = new Set<string>(["nebulix", "docs"]);
 
 /**
- * Repos worth showing that the user does not own, so they never come back from
- * the /users/:user/repos listing. Pinned to the front of the grid in this order.
+ * Repos pinned to the front in this order: ones the user does not own (which the
+ * /users/:user/repos listing never returns), and own ones to lead with. A pinned
+ * repo is dropped from the pushed-date list so it never shows twice.
  */
-const FEATURED_REPOS = ["2BDetermined-7034/2024-Crescendo"];
+const FEATURED_REPOS = ["Ne-k/Rasmai", "2BDetermined-7034/2024-Crescendo"];
 
 /**
  * Projects with no public repository behind them, listed by hand and pinned

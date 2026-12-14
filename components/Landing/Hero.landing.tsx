@@ -12,9 +12,9 @@ const hosts = [
   {
     host: "dylan.nguyen.ink",
     owner: "Dylan Nguyen",
-    blurb: "Reserved and under construction. The full site will launch here.",
+    blurb: "Mechanical engineering student. Experience, education, and resume.",
     href: "https://dylan.nguyen.ink",
-    status: "Reserved",
+    status: "Live",
   },
 ];
 
@@ -24,15 +24,10 @@ const LandingHero = () => {
   return (
     <Sheet masthead="nguyen.ink / index">
       <h1 className="max-w-[12ch] text-[clamp(2.5rem,9vw,4.5rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-ink">
-        Two people, one domain.
+        Cardin and Dylan Nguyen.
       </h1>
 
-      <p className="mt-6 max-w-measure text-[1.0625rem] leading-[1.7]">
-        This is the front door. Pick a subdomain below, or come back later for
-        the full landing experience.
-      </p>
-
-      <div className="mt-16">
+      <div className="mt-10">
         <div
           className={`hidden gap-x-6 border-b border-ink pb-2.5 sm:grid ${columns}`}
         >

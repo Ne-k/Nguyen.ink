@@ -70,6 +70,45 @@
   /* Engineering-paper ruling, tokenised so it inverts with the theme. */
   --color-graph: #1415130a;
 
+  /*
+   * dylan.nguyen.ink only: a cool CAD-workspace grey after Fusion 360, kept
+   * apart from the newsprint above. Ratios against fx-canvas / fx-panel.
+   */
+  --color-fx-canvas: #dfe3e6;
+  --color-fx-panel: #f4f5f6;
+  --color-fx-line: #c2c8cd;
+  --color-fx-ink: #1b1f22; /* 12.9 / 15.2 */
+  --color-fx-ink-soft: #3f474d; /*  7.3 /  8.7 */
+  --color-fx-ink-faint: #596168; /*  4.9 /  5.8 */
+  --color-fx-select: #08649f; /*  5.0 /  5.9 */
+  --color-fx-sketch: #1c5ed4; /*  4.5 /  5.3 */
+  --color-fx-axis-x: #c0392b;
+  --color-fx-axis-y: #2e8540;
+
+  /*
+   * cardin.nguyen.ink only: Atom's One Dark, as VS Code ports it. It stays
+   * dark under "Auto" on purpose; choosing Light switches to One Light (below).
+   * A few stock values are nudged to clear AA: comments, red, the gutter.
+   */
+  --color-od-bg: #282c34;
+  --color-od-side: #21252b;
+  --color-od-line: #181a1f;
+  --color-od-hover: #2c313a;
+  --color-od-sel: #323842;
+  --color-od-fg: #abb2bf; /* 6.6 */
+  --color-od-strong: #d7dae0; /* 10.0 */
+  --color-od-muted: #9399a5; /* 4.9 */
+  --color-od-gutter: #737c8f;
+  --color-od-status: #9da5b4;
+  --color-od-red: #e8777f; /* 4.8 */
+  --color-od-green: #98c379;
+  --color-od-yellow: #e5c07b;
+  --color-od-blue: #61afef;
+  --color-od-purple: #c678dd;
+  --color-od-cyan: #56b6c2;
+  --color-od-orange: #d19a66;
+  --color-od-accent: #528bff;
+
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -101,42 +140,64 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --color-paper: #141311;
-    --color-paper-sunk: #1c1b18;
+    --color-paper: #1c1b18;
+    --color-paper-sunk: #24221e;
 
-    --color-ink: #f2f1ec; /* 16.5:1 */
+    --color-ink: #f2f1ec; /* 15.2:1 */
     --color-ink-soft: #c4c2b8; /* 10.4:1 */
     --color-ink-faint: #8e8c82; /*  5.5:1 */
 
     --color-rule: #35342f;
     --color-rule-soft: #26251f;
 
-    /* Oxide lifted off the floor; #b4331d turns muddy on a dark ground. */
-    --color-signal: #e5623f; /*  5.4:1 */
-    --color-signal-sunk: #2a1a14;
+    /* Oxide lifted to copper; #b4331d turns muddy on a dark ground. */
+    --color-signal: #d98a68; /*  6.4:1 */
+    --color-signal-sunk: #33251d;
 
     --color-graph: #f2f1ec0f;
+
+    --color-fx-canvas: #24282c;
+    --color-fx-panel: #1a1d20;
+    --color-fx-line: #3a4045;
+    --color-fx-ink: #e9ecee;
+    --color-fx-ink-soft: #bcc3c8;
+    --color-fx-ink-faint: #8f989e;
+    --color-fx-select: #4ba9e6;
+    --color-fx-sketch: #6aa2f7;
+    --color-fx-axis-x: #e0604f;
+    --color-fx-axis-y: #4fb067;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-paper: #141311;
-  --color-paper-sunk: #1c1b18;
+  --color-paper: #1c1b18;
+  --color-paper-sunk: #24221e;
 
-  --color-ink: #f2f1ec; /* 16.5:1 */
+  --color-ink: #f2f1ec; /* 15.2:1 */
   --color-ink-soft: #c4c2b8; /* 10.4:1 */
   --color-ink-faint: #8e8c82; /*  5.5:1 */
 
   --color-rule: #35342f;
   --color-rule-soft: #26251f;
 
-  /* Oxide lifted off the floor; #b4331d turns muddy on a dark ground. */
-  --color-signal: #e5623f; /*  5.4:1 */
-  --color-signal-sunk: #2a1a14;
+  /* Oxide lifted to copper; #b4331d turns muddy on a dark ground. */
+  --color-signal: #d98a68; /*  6.4:1 */
+  --color-signal-sunk: #33251d;
 
   --color-graph: #f2f1ec0f;
+
+  --color-fx-canvas: #24282c;
+  --color-fx-panel: #1a1d20;
+  --color-fx-line: #3a4045;
+  --color-fx-ink: #e9ecee;
+  --color-fx-ink-soft: #bcc3c8;
+  --color-fx-ink-faint: #8f989e;
+  --color-fx-select: #4ba9e6;
+  --color-fx-sketch: #6aa2f7;
+  --color-fx-axis-x: #e0604f;
+  --color-fx-axis-y: #4fb067;
 }
 
 @layer base {
@@ -240,14 +301,11 @@
   color: var(--color-paper);
 }
 
-/* The mono micro-label used for every field name, index, and readout. */
+/* The small label used for field names and readouts: set in the text face, not shouted. */
 @utility label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 /*
@@ -322,5 +380,1143 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * dylan.nguyen.ink: a Fusion 360 workspace. Browser tree on the left, the
+ * canvas in the middle, the timeline along the bottom. The motion all comes
+ * from the program itself: a sketch being drawn and constrained, the timeline
+ * rolling forward as you scroll, the ViewCube orbiting, and preselection
+ * highlights tying the browser, the timeline and the page together.
+ */
+.fx {
+  --fx-pre: color-mix(in srgb, var(--color-fx-select) 12%, transparent);
+}
+
+/* Fusion's canvas grid: minor lines, and a heavier line every fifth. */
+.fx-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-fx-ink) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-fx-ink) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-fx-ink) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-fx-ink) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
+
+.fx section[tabindex="-1"]:focus,
+.fx article[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.fx-h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fx-ink);
+}
+
+/* Browser tree */
+.fx-tree ul {
+  padding-left: 0.875rem;
+}
+
+.fx-tree summary {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fx-tree summary::-webkit-details-marker {
+  display: none;
+}
+
+.fx-tree summary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: currentColor;
+  clip-path: polygon(20% 10%, 85% 50%, 20% 90%);
+}
+
+.fx-tree details[open] > summary::before {
+  rotate: 90deg;
+}
+
+.fx-tree summary:hover,
+.fx-tree a:hover {
+  background-color: var(--color-fx-canvas);
+}
+
+.fx-tree a,
+.fx-leaf {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem 0.25rem 1.625rem;
+}
+
+.fx-leaf {
+  color: var(--color-fx-ink-faint);
+}
+
+.fx-tree a[aria-current="true"] {
+  background-color: var(--fx-pre);
+  box-shadow: inset 2px 0 0 var(--color-fx-select);
+  color: var(--color-fx-ink);
+  font-weight: 500;
+}
+
+/* Timeline. Features past the playhead are rolled back, so they grey out. */
+.fx-timeline {
+  scrollbar-width: none;
+}
+
+.fx-timeline li {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fx-timeline a {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-fx-line);
+  background-color: var(--color-fx-canvas);
+  color: var(--color-fx-ink-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition:
+    opacity 160ms var(--ease-sheet),
+    filter 160ms var(--ease-sheet);
+}
+
+.fx-timeline a:hover {
+  color: var(--color-fx-ink);
+}
+
+.fx-timeline li:has(> a[aria-current="true"]) ~ li > a {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.fx-timeline a[aria-current="true"] {
+  color: var(--color-fx-select);
+  border-color: var(--color-fx-select);
+}
+
+/* The playhead: a bar with a grip, parked just after the current feature. */
+.fx-timeline li:has(> a[aria-current="true"])::after {
+  content: "";
+  position: absolute;
+  top: -0.375rem;
+  bottom: -0.375rem;
+  right: -0.25rem;
+  width: 3px;
+  background-color: var(--color-fx-ink);
+  border-top: 0.375rem solid var(--color-fx-select);
+}
+
+/* Properties dialog and parameters table */
+.fx-props,
+.fx-params {
+  width: 100%;
+  border: 1px solid var(--color-fx-line);
+  background-color: var(--color-fx-panel);
+  font-size: 0.9375rem;
+}
+
+.fx-props {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.fx-props dt,
+.fx-props dd {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--color-fx-line);
+}
+
+.fx-props dt:first-of-type,
+.fx-props dd:first-of-type {
+  border-top: 0;
+}
+
+.fx-props dt {
+  border-right: 1px solid var(--color-fx-line);
+  color: var(--color-fx-ink-faint);
+  font-size: 0.8125rem;
+}
+
+.fx-props dd {
+  color: var(--color-fx-ink);
+}
+
+.fx-params {
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.fx-params th,
+.fx-params td {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--color-fx-line);
+  vertical-align: top;
+}
+
+.fx-params thead th {
+  border-top: 0;
+  background-color: var(--color-fx-canvas);
+  color: var(--color-fx-ink-faint);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.fx-params tbody th {
+  width: 9rem;
+  border-right: 1px solid var(--color-fx-line);
+  color: var(--color-fx-select);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.fx-params td {
+  color: var(--color-fx-ink);
+}
+
+/* The sketch. Base styles are the finished drawing; the animations only hold earlier states. */
+.sk svg {
+  overflow: visible;
+}
+
+.sk-axis {
+  stroke-width: 0.6;
+  opacity: 0.55;
+}
+
+.sk-axis-x {
+  stroke: var(--color-fx-axis-x);
+}
+
+.sk-axis-y {
+  stroke: var(--color-fx-axis-y);
+}
+
+.sk-geo {
+  fill: none;
+  stroke: var(--color-fx-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  animation: sk-blue var(--lock) linear backwards;
+}
+
+.sk-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation:
+    sk-draw var(--dur) var(--ease-sheet) var(--d) backwards,
+    sk-blue var(--lock) linear backwards;
+}
+
+/* Points, the arc centre and the dimensions are only up while sketching; extruding hides them. */
+.sk-pt,
+.sk-center {
+  visibility: hidden;
+  stroke-width: 0.9;
+  animation:
+    sk-show calc(var(--x) - var(--d)) linear var(--d),
+    sk-blue var(--lock) linear backwards;
+}
+
+.sk-pt {
+  fill: var(--color-fx-canvas);
+}
+
+.sk-profile {
+  fill: color-mix(in srgb, var(--color-fx-sketch) 12%, transparent);
+  animation: sk-hide var(--d) linear;
+}
+
+.sk-dim {
+  visibility: hidden;
+  fill: none;
+  stroke: var(--color-fx-ink-soft);
+  stroke-width: 0.6;
+  animation: sk-show calc(var(--x) - var(--d)) linear var(--d);
+}
+
+.sk-dim text {
+  fill: var(--color-fx-ink);
+  stroke: none;
+  font-size: 7.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-arrow {
+  fill: var(--color-fx-ink-soft);
+}
+
+.sk-under,
+.sk-full,
+.sk-ext {
+  grid-area: 1 / 1;
+}
+
+.sk-under,
+.sk-full {
+  visibility: hidden;
+}
+
+.sk-under {
+  color: var(--color-fx-sketch);
+  animation: sk-show var(--lock) linear;
+}
+
+.sk-full {
+  animation: sk-show calc(var(--x) - var(--lock)) linear var(--lock);
+}
+
+.sk-ext {
+  animation: sk-hide var(--x) linear;
+}
+
+/*
+ * The 3D part. The sketch lies on a plane that tilts back into an iso view,
+ * then the D profile rises off it as a stack of slices. Base styles are the
+ * finished model; the animations hold the flat, unextruded start.
+ */
+.sk-stage {
+  perspective: 60rem;
+}
+
+.sk-tilt,
+.sk-orbit,
+.sk-turn {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.sk-tilt {
+  transform: rotateX(56deg);
+  animation: sk-tilt 1000ms var(--ease-sheet) var(--tilt) backwards;
+}
+
+.sk-turn {
+  transform: rotateZ(-30deg);
+  animation: sk-turn 1000ms var(--ease-sheet) var(--tilt) backwards;
+}
+
+.sk-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateZ(calc(var(--i) * 2.25px));
+  animation:
+    sk-hide var(--x) linear,
+    sk-extrude 700ms var(--ease-sheet) var(--x) backwards;
+}
+
+.sk-layer path {
+  fill: color-mix(
+    in srgb,
+    var(--color-fx-ink) calc(34% - var(--i) * 1%),
+    var(--color-fx-panel)
+  );
+}
+
+.sk-layer path.sk-cap {
+  fill: var(--color-fx-panel);
+  stroke: var(--color-fx-ink);
+  stroke-width: 1;
+}
+
+@keyframes sk-tilt {
+  from {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes sk-turn {
+  from {
+    transform: rotateZ(0);
+  }
+}
+
+@keyframes sk-extrude {
+  from {
+    transform: translateZ(0);
+  }
+}
+
+/*
+ * The resume as a part in the export dialog's viewport: a sheet of stacked slices like the D
+ * above, tipping from top view into the same iso view as the section scrolls in. Pointing at
+ * Download lifts it and draws Fusion's blue pre-select edge.
+ */
+.rs-view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 8.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-fx-line);
+  background-color: var(--color-fx-canvas);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-fx-ink) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-fx-ink) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 1.25rem 1.25rem;
+  perspective: 50rem;
+}
+
+@media (min-width: 40rem) {
+  .rs-view {
+    border-right: 1px solid var(--color-fx-line);
+    border-bottom: 0;
+  }
+}
+
+.rs-tilt,
+.rs-sheet {
+  transform-style: preserve-3d;
+}
+
+.rs-tilt {
+  transform: rotateX(56deg) rotateZ(-30deg);
+}
+
+.rs-sheet {
+  position: relative;
+  width: 6rem;
+  aspect-ratio: 8.5 / 11;
+  transition: translate 300ms var(--ease-sheet);
+}
+
+.rs-slice,
+.rs-face {
+  position: absolute;
+  inset: 0;
+}
+
+.rs-slice {
+  translate: 0 0 calc(var(--i) * 1.5px);
+  background-color: color-mix(
+    in srgb,
+    var(--color-fx-ink) calc(30% - var(--i) * 4%),
+    var(--color-fx-panel)
+  );
+}
+
+.rs-face {
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem;
+  translate: 0 0 6px;
+  background-color: var(--color-fx-panel);
+  outline: 1px solid var(--color-fx-ink);
+  transition: outline-color 150ms;
+}
+
+.rs-face span {
+  flex: none;
+}
+
+.rs-ink {
+  background-color: var(--color-fx-ink);
+}
+
+.rs-soft {
+  background-color: var(--color-fx-ink-soft);
+}
+
+.rs-faint {
+  background-color: color-mix(
+    in srgb,
+    var(--color-fx-ink-faint) 70%,
+    transparent
+  );
+}
+
+.rs-dim {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  color: var(--color-fx-ink-faint);
+  font-size: 0.75rem;
+}
+
+.fx-export:has(a:hover, a:focus-visible) .rs-sheet {
+  translate: 0 0 1.25rem;
+}
+
+.fx-export:has(a:hover, a:focus-visible) .rs-face {
+  outline: 2px solid var(--color-fx-select);
+}
+
+@supports (animation-timeline: view()) {
+  .rs-tilt {
+    animation: rs-tilt linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+}
+
+@keyframes rs-tilt {
+  from {
+    transform: rotateX(0) rotateZ(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-tilt {
+    animation: none;
+  }
+
+  .rs-sheet {
+    transition: none;
+  }
+}
+
+/* The model orbits with the page, in step with the ViewCube. */
+@supports (animation-timeline: scroll()) {
+  .sk-orbit {
+    animation: sk-orbit linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes sk-orbit {
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes sk-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Unconstrained geometry is blue until the last dimension lands. */
+@keyframes sk-blue {
+  from,
+  to {
+    stroke: var(--color-fx-sketch);
+  }
+}
+
+/* Hidden for the animation's whole length, then simply there: points and dimensions snap on. */
+@keyframes sk-hide {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes sk-show {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+/* ViewCube */
+.vc {
+  width: 4rem;
+  height: 4rem;
+  perspective: 14rem;
+}
+
+.vc-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-26deg) rotateY(-38deg);
+}
+
+.vc-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-fx-line);
+  background-color: color-mix(in srgb, var(--color-fx-panel) 94%, transparent);
+  color: var(--color-fx-ink-soft);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backface-visibility: hidden;
+}
+
+.vc-front {
+  transform: translateZ(2rem);
+}
+
+.vc-back {
+  transform: rotateY(180deg) translateZ(2rem);
+}
+
+.vc-right {
+  transform: rotateY(90deg) translateZ(2rem);
+}
+
+.vc-left {
+  transform: rotateY(-90deg) translateZ(2rem);
+}
+
+.vc-top {
+  transform: rotateX(90deg) translateZ(2rem);
+}
+
+.vc-bottom {
+  transform: rotateX(-90deg) translateZ(2rem);
+}
+
+/* Scrolling the page orbits the model, so the cube turns once from top to bottom. */
+@supports (animation-timeline: scroll()) {
+  .vc-cube {
+    animation: vc-orbit linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes vc-orbit {
+  to {
+    transform: rotateX(-26deg) rotateY(-398deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-tree summary::before {
+    transition: rotate 160ms var(--ease-sheet);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .sk *,
+  .vc-cube {
+    animation: none !important;
+  }
+}
+
+/* One Light, for readers who pick Light on cardin.nguyen.ink. */
+:root[data-theme="light"] {
+  --color-od-bg: #fafafa;
+  --color-od-side: #f0f0f1;
+  --color-od-line: #dbdbdc;
+  --color-od-hover: #e8e8ea;
+  --color-od-sel: #dfe0e3;
+  --color-od-fg: #383a42;
+  --color-od-strong: #232324;
+  --color-od-muted: #696c77;
+  --color-od-gutter: #8e9099;
+  --color-od-status: #4f525e;
+  --color-od-red: #c91f37;
+  --color-od-green: #357535;
+  --color-od-yellow: #8a6100;
+  --color-od-blue: #2f62d9;
+  --color-od-purple: #a626a4;
+  --color-od-cyan: #0a6f99;
+  --color-od-orange: #8a5d00;
+  --color-od-accent: #526fff;
+}
+
+/*
+ * cardin.nguyen.ink: a VS Code window. Chrome in the UI face, the files in
+ * the editor face, every line numbered. Motion is what the editor does: a
+ * progress bar while the workspace opens, and a blinking caret.
+ */
+.wb {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] .wb {
+  color-scheme: light;
+}
+
+.wb-act {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-od-muted);
+  border-left: 2px solid transparent;
+  transition: color 120ms;
+}
+
+.wb-act:hover,
+.wb-act[aria-pressed="true"] {
+  color: var(--color-od-strong);
+}
+
+.wb-act[aria-pressed="true"] {
+  border-left-color: var(--color-od-strong);
+}
+
+/* Explorer */
+.wb-tree summary,
+.wb-tree a {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.5rem;
+  white-space: nowrap;
+}
+
+.wb-tree summary {
+  padding-left: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wb-tree details details > summary {
+  padding-left: 1.25rem;
+}
+
+.wb-tree summary::-webkit-details-marker {
+  display: none;
+}
+
+.wb-tree summary::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: -45deg;
+  margin-right: 0.25rem;
+}
+
+.wb-tree details[open] > summary::before {
+  rotate: 45deg;
+}
+
+.wb-tree li a {
+  padding-left: 2.75rem;
+}
+
+.wb-tree .wb-root-file {
+  padding-left: 1.5rem;
+}
+
+.wb-tree summary:hover,
+.wb-tree a:hover {
+  background-color: var(--color-od-hover);
+}
+
+.wb-tree a[aria-current="true"] {
+  background-color: var(--color-od-sel);
+  color: var(--color-od-strong);
+  box-shadow: inset 1px 0 0 var(--color-od-accent);
+}
+
+/* Tabs */
+.wb-tabs {
+  scrollbar-width: none;
+}
+
+.wb-tab {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border-right: 1px solid var(--color-od-line);
+  color: var(--color-od-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.wb-tab:hover {
+  color: var(--color-od-strong);
+}
+
+.wb-tab[aria-current="true"] {
+  background-color: var(--color-od-bg);
+  color: var(--color-od-strong);
+  box-shadow: inset 0 1px 0 var(--color-od-accent);
+}
+
+/* The thin bar VS Code runs under the tabs while a workspace opens. */
+.wb-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 30%;
+  height: 2px;
+  background-color: var(--color-od-accent);
+  opacity: 0;
+  animation: wb-progress 700ms linear 2;
+}
+
+@keyframes wb-progress {
+  from {
+    opacity: 1;
+    translate: -100% 0;
+  }
+  to {
+    opacity: 1;
+    translate: 340% 0;
+  }
+}
+
+/* Editor */
+.wb-file {
+  border-bottom: 1px solid var(--color-od-line);
+}
+
+.wb-file:focus {
+  outline: none;
+}
+
+.wb-crumbs {
+  position: sticky;
+  top: 4.5rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.625rem;
+  padding: 0 1rem;
+  background-color: var(--color-od-bg);
+  color: var(--color-od-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/*
+ * Line heights are lengths, not ratios, so the smaller mono line numbers sit on the same line box
+ * as the text beside them. Markdown is prose, so it reads in the UI face at a book measure; code
+ * keeps the editor face.
+ */
+.ed {
+  counter-reset: ln;
+  padding: 0.5rem 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.625rem;
+}
+
+.ed[data-kind="md"] {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.875rem;
+  color: color-mix(in srgb, var(--color-od-fg) 45%, var(--color-od-strong));
+}
+
+.ln {
+  --in: 0;
+  position: relative;
+  max-width: calc(5.5rem + 84ch);
+  min-height: 1lh;
+  padding-left: calc(4rem + var(--in) * 2ch);
+  padding-right: 1.5rem;
+  counter-increment: ln;
+  overflow-wrap: anywhere;
+}
+
+.ed[data-kind="md"] .ln {
+  max-width: calc(5.5rem + 66ch);
+}
+
+.ln::before {
+  content: counter(ln);
+  position: absolute;
+  left: 0;
+  width: 2.75rem;
+  text-align: right;
+  color: var(--color-od-gutter);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  user-select: none;
+}
+
+/* Indent guides, one hairline per level; the block under the pointer lights its own. */
+@property --guide {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.ed:not([data-kind="md"]) .ln {
+  --guide: color-mix(in srgb, var(--color-od-gutter) 30%, transparent);
+  background: repeating-linear-gradient(
+      to right,
+      var(--guide) 0 1px,
+      transparent 1px 2ch
+    )
+    4rem 0 / calc(var(--in) * 2ch) 100% no-repeat;
+}
+
+.ed .blk:hover .ln {
+  --guide: var(--color-od-gutter);
+}
+
+/* The line under the pointer gets the editor's current-line treatment. */
+.ln:hover {
+  background-color: color-mix(in srgb, var(--color-od-hover) 70%, transparent);
+}
+
+.ln:hover::before {
+  color: var(--color-od-strong);
+}
+
+/* Going to a file flashes it the way the editor flags a revealed range. */
+.wb-file:target .ed {
+  animation: wb-reveal 1.4s ease-out;
+}
+
+@keyframes wb-reveal {
+  from {
+    background-color: var(--color-od-sel);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .ln {
+    padding-left: calc(2.75rem + var(--in) * 2ch);
+    padding-right: 1rem;
+  }
+
+  .ln::before {
+    width: 1.75rem;
+  }
+
+  .ed:not([data-kind="md"]) .ln {
+    background-position-x: 2.75rem;
+  }
+
+  .ed[data-kind="md"] {
+    font-size: 1rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* Minimap: the page in miniature, with a slider over the part in view. */
+/* Bars inherit this unless the line's syntax class (.tk-key, .tk-h) gives them their own. */
+.wb-map {
+  color: var(--color-od-fg);
+}
+
+.wb-map i {
+  position: absolute;
+  min-height: 2px;
+  background: repeating-linear-gradient(
+    currentColor 0 2px,
+    transparent 2px var(--row)
+  );
+  opacity: 0.6;
+}
+
+.wb-slider {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: none;
+  height: var(--h);
+  background-color: color-mix(in srgb, var(--color-od-fg) 14%, transparent);
+}
+
+.wb-map:hover .wb-slider {
+  background-color: color-mix(in srgb, var(--color-od-fg) 22%, transparent);
+}
+
+@supports (animation-timeline: scroll()) {
+  .wb-slider {
+    display: block;
+    animation: wb-slide linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes wb-slide {
+  to {
+    top: calc(100% - var(--h));
+  }
+}
+
+.wb-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background-color: var(--color-od-accent);
+  animation: wb-blink 1.1s steps(1) infinite;
+}
+
+@keyframes wb-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Syntax */
+.tk-pu {
+  color: var(--color-od-fg);
+}
+
+.tk-kw {
+  color: var(--color-od-purple);
+}
+
+.tk-key {
+  color: var(--color-od-red);
+}
+
+.tk-str {
+  color: var(--color-od-green);
+}
+
+.tk-num {
+  color: var(--color-od-orange);
+}
+
+.tk-com {
+  color: var(--color-od-muted);
+  font-style: italic;
+}
+
+.tk-h {
+  display: inline;
+  color: var(--color-od-red);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.tk-hm {
+  color: var(--color-od-gutter);
+  font-weight: 400;
+}
+
+.tk-h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.tk-h2 {
+  font-size: 1.3125rem;
+}
+
+.ln:has(.tk-h1) {
+  line-height: 2.75rem;
+}
+
+.ln:has(.tk-h2) {
+  line-height: 2.25rem;
+}
+
+@media (max-width: 47.99rem) {
+  .tk-h1 {
+    font-size: 1.5rem;
+  }
+
+  .ln:has(.tk-h1) {
+    line-height: 2.25rem;
+  }
+}
+
+/* Characters not yet typed are gone, not hidden, so the caret follows the last one. */
+@media (prefers-reduced-motion: no-preference) {
+  .tk-type > span {
+    animation: tk-type 1ms calc(500ms + var(--i) * 40ms) backwards;
+  }
+
+  .wb-cursor-typed {
+    animation-delay: 2.2s;
+  }
+}
+
+@keyframes tk-type {
+  from {
+    display: none;
+  }
+}
+
+.tk-b {
+  color: var(--color-od-orange);
+  font-weight: 600;
+}
+
+.tk-a {
+  color: var(--color-od-blue);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms;
+}
+
+.tk-a:hover {
+  text-decoration-color: currentColor;
+}
+
+.tk-str .tk-a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wb-tree summary::before {
+    transition: rotate 120ms;
+  }
+
+  .ed:not([data-kind="md"]) .ln {
+    transition: --guide 160ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-progress {
+    animation: none;
+  }
+
+  .wb-cursor,
+  .wb-file:target .ed,
+  .wb-slider {
+    animation: none;
+  }
+
+  .wb-slider {
+    display: none;
   }
 }

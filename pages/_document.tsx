@@ -75,7 +75,7 @@ class MyDocument extends Document {
             name="theme-color"
             data-scheme="dark"
             media="(prefers-color-scheme: dark)"
-            content="#141311"
+            content="#1c1b18"
           />
 
           <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

@@ -3,12 +3,11 @@ import type { GetStaticProps, NextPage } from "next";
 import {
   About,
   Contact,
-  Footer,
-  Header,
-  Hero,
-  Offline,
+  Life,
   Projects,
+  Readme,
   Skills,
+  Workbench,
 } from "../../components/Cardin";
 import { DiscordEmbed } from "../../components/Misc/DiscordEmbed.component";
 import { Seo } from "../../components/Misc/Seo.component";
@@ -84,24 +83,14 @@ const CardinPage: NextPage<CardinPageProps> = ({ projects }) => {
         ]}
       />
 
-      <a
-        href="#top"
-        className="label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2.5 focus:text-paper"
-      >
-        Skip to content
-      </a>
-
-      <Header />
-
-      <main className="mx-auto w-full max-w-[72rem] px-5 sm:px-8">
-        <Hero />
+      <Workbench>
+        <Readme />
         <About />
         <Skills />
         <Projects projects={projects} />
-        <Offline />
+        <Life />
         <Contact />
-        <Footer />
-      </main>
+      </Workbench>
     </>
   );
 };

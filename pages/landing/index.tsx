@@ -12,7 +12,7 @@ const LandingPage: NextPage = () => {
     <>
       <Seo
         title="nguyen.ink"
-        description="The front door for nguyen.ink. Pick a subdomain: cardin.nguyen.ink for Cardin Nguyen's portfolio, or dylan.nguyen.ink."
+        description="nguyen.ink: Cardin Nguyen's portfolio at cardin.nguyen.ink and Dylan Nguyen's at dylan.nguyen.ink."
         url="https://nguyen.ink"
         image="https://nguyen.ink/assests/og-nguyen.png"
         imageAlt="nguyen.ink"
@@ -23,7 +23,7 @@ const LandingPage: NextPage = () => {
           headline(
             "nguyen.ink",
             "https://nguyen.ink",
-            ["Two people, one domain."],
+            ["Cardin and Dylan Nguyen."],
             { image: "https://nguyen.ink/assests/icon-n-180.png" },
             3,
           ),
@@ -31,7 +31,9 @@ const LandingPage: NextPage = () => {
           say(
             "`cardin.nguyen.ink`  Backend and security. Projects and resume.",
           ),
-          say("`dylan.nguyen.ink`  Reserved."),
+          say(
+            "`dylan.nguyen.ink`  Mechanical engineering. Experience and resume.",
+          ),
           buttons(
             { label: "Cardin", url: "https://cardin.nguyen.ink" },
             { label: "Dylan", url: "https://dylan.nguyen.ink" },

@@ -34,7 +34,7 @@ export const skills: Skill[] = [
   },
   {
     name: "Photo and video",
-    blurb: "Sony A7R IV for stills, A7 IV for video. Events and creative work.",
+    blurb: "Live event switching, trade show video and stills.",
     tags: ["Sony", "Live events", "Post"],
   },
 ];

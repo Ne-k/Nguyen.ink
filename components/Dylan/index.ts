@@ -1,1 +1,1 @@
-export { default as DylanHero } from "./Hero.dylan";
+export { default as DylanWorkspace } from "./Workspace.dylan";
